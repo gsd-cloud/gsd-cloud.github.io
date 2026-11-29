@@ -21,9 +21,7 @@
 <p class="lema">Notas con dictado por voz, listas, fotos y audios, organizadas en carpetas.</p>
 
 <!-- ========== DESCARGA SEGÚN EL MÓVIL (como listasuper.html de Lista Super) ==========
-     Lo comparte la app de iPhone 2.2 en «Recomendar la app» (Android comparte los enlaces de las dos tiendas).
-     En iPhone NO se salta sola a la App Store: Safari lo bloquea si no lo pide un toque y la página
-     se quedaba en blanco. Se muestra el botón y el usuario lo toca (2026-11-29).
+     Lo comparte la app de iPhone en «Recomendar la app» (Android comparte Google Play directamente).
      Cuando la App Store dé el ID de la app, ponerlo en URL_APP_STORE (p. ej. "https://apps.apple.com/app/id1234567890").
      Mientras esté vacío, en iPhone sale «Próximamente en la App Store». -->
 <a id="appStore" class="boton oculto" href="#">Descargar en la App Store</a>
@@ -41,7 +39,7 @@
     ver("googlePlay");
     location.replace(document.getElementById("googlePlay").href);
   } else if (esApple) {
-    if (URL_APP_STORE) ver("appStore"); else ver("proximamente");
+    if (URL_APP_STORE) { ver("appStore"); location.replace(URL_APP_STORE); } else { ver("proximamente"); }
   } else {
     if (URL_APP_STORE) ver("appStore"); else ver("proximamente");
     ver("googlePlay");
