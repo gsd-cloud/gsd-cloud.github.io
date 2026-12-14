@@ -123,6 +123,7 @@ nav .links a:hover{background:var(--line)}
 .st:focus-visible,.chip:focus-visible,nav a:focus-visible,.tab:focus-visible{outline:3px solid #ffb300;outline-offset:3px}
 .st.mine{border-color:#ffb300}
 .st.mine::after{content:"Tu móvil";position:absolute;top:-10px;right:10px;background:#ffb300;color:#1b1400;font-size:12px;font-weight:700;padding:1px 8px;border-radius:20px}
+.mob .qr{display:none}
 .qr{display:flex;gap:16px;align-items:center}
 .qr .box{background:#fff;padding:8px;border-radius:12px;width:112px;height:112px;flex:none}
 .qr .box img,.qr .box canvas{width:96px!important;height:96px!important}
@@ -164,7 +165,7 @@ footer p{font-size:14px;opacity:.75}
 <header class="hero band" id="inicio"><div class="wrap">
  <div>
   <h1>Organiza la compra y tus ideas</h1>
-  <p class="lead">Dos herramientas sencillas, pensadas para usarlas a diario. Disponibles gratis para Android y iPhone.</p>
+  <p class="lead">Dos apps sencillas para tu día a día. Disponibles gratis para Android y iPhone.</p>
   <div class="chips" id="chips"></div>
   <p class="you" id="you"></p>
  </div>
@@ -226,6 +227,7 @@ const apps=[
 ];
 const ua=navigator.userAgent;
 const os=/android/i.test(ua)?'android':(/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))?'ios':'pc';
+if(os!=='pc')document.documentElement.classList.add('mob');
 const gp='<svg viewBox="0 0 24 24"><path fill="#34a853" d="M4 2.5 14 12 4 21.5c-.4-.2-.6-.6-.6-1.1V3.6c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m17.3 8.8-3.3 3.2 3.3 3.2 3.3-1.9c.9-.5.9-1.8 0-2.3z"/><path fill="#4285f4" d="M4 21.5 14 12l3.3 3.2L5.6 21.8c-.6.3-1.2.2-1.6-.3z"/><path fill="#ea4335" d="M4 2.5c.4-.5 1-.6 1.6-.3l11.7 6.6L14 12z"/></svg>';
 const ap='<svg viewBox="0 0 24 24"><path fill="#fff" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>';
 const store=(a,k)=>`<a class="st${os===k?' mine':''}" href="${k==='android'?a.play:a.ios}" target="_blank" rel="noopener">${k==='android'?gp:ap}<span>${k==='android'?'Disponible en':'Descárgala en'}<b>${k==='android'?'Google Play':'App Store'}</b></span></a>`;
@@ -251,7 +253,7 @@ document.getElementById('apps').innerHTML=apps.map(a=>`
 
 document.getElementById('chips').innerHTML=apps.map(a=>`<a class="chip" href="#${a.id}"><img src="${a.icon}" alt="">${a.name}</a>`).join('');
 document.getElementById('frow').innerHTML=apps.map(a=>`<a href="#${a.id}" aria-label="${a.name}"><img src="${a.icon}" alt=""></a>`).join('');
-document.getElementById('you').innerHTML=os==='pc'?'Desde el ordenador, usa los <b>códigos QR</b> para abrir cada app en tu móvil.':`Hemos detectado un <b>${os==='ios'?'iPhone':'móvil Android'}</b>: su tienda aparece marcada en cada app.`;
+{const y=document.getElementById('you');if(os==='pc')y.innerHTML='Desde el ordenador, usa los <b>códigos QR</b> para abrir cada app en tu móvil.';else y.remove();}
 
 
 const P={cart:'M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.59-1.35 2.45A2 2 0 0 0 7 17h12v-2H7.42a.25.25 0 0 1-.22-.37l.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1zm16 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
