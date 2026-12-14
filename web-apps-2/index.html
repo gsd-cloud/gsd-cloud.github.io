@@ -124,6 +124,11 @@ nav .links a:hover{background:var(--line)}
 .st.mine{border-color:#ffb300}
 .st.mine::after{content:"Tu móvil";position:absolute;top:-10px;right:10px;background:#ffb300;color:#1b1400;font-size:12px;font-weight:700;padding:1px 8px;border-radius:20px}
 .mob .qr{display:none}
+.mob .showqr .qr{display:flex}
+.qrbtn{display:none;font:inherit;font-size:15px;font-weight:700;background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;justify-self:start}
+.qrbtn:focus-visible{outline:3px solid #ffb300;outline-offset:3px}
+.mob .qrbtn{display:block}
+.qr .mv,.mob .qr .pc{display:none}.mob .qr .mv{display:inline}
 .qr{display:flex;gap:16px;align-items:center}
 .qr .box{background:#fff;padding:8px;border-radius:12px;width:112px;height:112px;flex:none}
 .qr .box img,.qr .box canvas{width:96px!important;height:96px!important}
@@ -243,7 +248,8 @@ document.getElementById('apps').innerHTML=apps.map(a=>`
  <div class="get">
   <h3>Descárgala gratis</h3>
   <div class="btns">${ordered(a)}</div>
-  <div class="qr"><div class="box" id="qr-${a.id}"></div><div><p>¿Estás en el ordenador? Escanea el código con la cámara del móvil.</p>
+  <button class="qrbtn" id="qb-${a.id}" data-q="${a.id}" aria-expanded="false">Mostrar código QR</button>
+  <div class="qr"><div class="box" id="qr-${a.id}"></div><div><p><span class="pc">¿Estás en el ordenador? Escanea el código con la cámara del móvil.</span><span class="mv">Enséñalo para que otra persona lo escanee con la cámara de su móvil.</span></p>
    <div class="tabs" role="group" aria-label="Tienda del código QR">
     <button class="tab" id="t-${a.id}-android" data-a="${a.id}" data-k="android" aria-pressed="${os!=='ios'}"><em>Android</em></button>
     <button class="tab" id="t-${a.id}-ios" data-a="${a.id}" data-k="ios" aria-pressed="${os==='ios'}"><em>iPhone</em></button>
@@ -283,7 +289,7 @@ const drawQR=(id,k)=>{
  for(const b of document.querySelectorAll(`.tab[data-a="${id}"]`))b.setAttribute('aria-pressed',b.dataset.k===k);
 };
 apps.forEach(a=>drawQR(a.id,os==='ios'?'ios':'android'));
-document.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)drawQR(b.dataset.a,b.dataset.k)});
+document.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)drawQR(b.dataset.a,b.dataset.k);const q=e.target.closest('.qrbtn');if(q){const on=document.getElementById(q.dataset.q).classList.toggle('showqr');q.setAttribute('aria-expanded',on);q.textContent=on?'Ocultar código QR':'Mostrar código QR'}});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 const toTop=()=>window.scrollTo(0,0);
