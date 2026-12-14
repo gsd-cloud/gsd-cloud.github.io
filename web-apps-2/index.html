@@ -284,6 +284,11 @@ const drawQR=(id,k)=>{
 };
 apps.forEach(a=>drawQR(a.id,os==='ios'?'ios':'android'));
 document.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)drawQR(b.dataset.a,b.dataset.k)});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+const toTop=()=>window.scrollTo(0,0);
+toTop();addEventListener('load',toTop);addEventListener('pageshow',e=>{if(e.persisted)toTop()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView()});
 }
 </script>
 </body>
