@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista Super y Mis Notas</title>
+<meta name="claude:search" content="Página escaparate de dos apps móviles gratuitas: Lista Super (lista de la compra compartida) y Mis Notas (notas por voz, fotos y audio). Cada app tiene su banda de color con sus funciones, enlaces a Google Play y App Store y un código QR para abrirla en el móvil. Estilo landing page moderna con dos móviles que muestran las pantallas de las apps.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='3' fill='%2300838a'/%3E%3Crect x='17' y='2' width='13' height='13' rx='3' fill='%230b5fc0'/%3E%3Crect x='3' y='18' width='11' height='11' rx='2.5' fill='none' stroke='%23b9c4c8' stroke-width='2'/%3E%3Crect x='18' y='18' width='11' height='11' rx='2.5' fill='none' stroke='%23b9c4c8' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1215);--ink:light-dark(#12171b,#eef2f4);--soft:light-dark(#5a636b,#a7b0b7);
+--hero:light-dark(#eef6f6,#121a1c);--line:light-dark(#e3e8ea,#263036);
+--teal:#00838a;--blue:#0b5fc0;--tfbg:light-dark(#f4f1fb,#17151f);
+--b1:#42a5f5;--b2:#ffa000;--b3:#2e7d32}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5.4vw,58px)}
+h2{font-size:clamp(32px,4.2vw,48px)}
+p{margin:0}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--hero) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;min-height:44px}
+.logo i{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:24px;height:24px}
+.logo i b{border-radius:3px}
+.logo i b:nth-child(n+3){border:1.5px solid light-dark(#b9c4c8,#4a565c)}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px}
+nav .links a:hover{background:var(--line)}
+
+/* hero */
+.hero{background:var(--hero)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);margin:20px 0 28px;max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-decoration:none;font-weight:700;min-height:44px}
+.chip img{width:34px;height:34px;border-radius:9px}
+.chip:hover{border-color:var(--soft)}
+.you{margin-top:22px;font-size:14px;color:var(--soft)}
+.you b{color:var(--ink)}
+
+/* phones */
+.phones{position:relative;display:flex;justify-content:center;align-items:flex-end;padding:10px 0 20px}
+.ph{container-type:inline-size;width:clamp(150px,17vw,220px);aspect-ratio:9/19;border-radius:30px;background:#111;padding:7px;box-shadow:0 30px 50px -20px rgba(0,0,0,.35),inset 0 0 0 2px #333;flex:none}
+.ph:nth-child(1){z-index:3;transform:translateX(8%) rotate(-7deg) translateY(5.5%)}
+.ph:nth-child(2){z-index:2;transform:translateX(-4%) rotate(4deg) translateY(-2%)}
+.scr{height:100%;border-radius:24px;overflow:hidden;background:#fff;color:#1d2327;display:flex;flex-direction:column;position:relative;font:400 8.5px/1.25 Roboto,system-ui,sans-serif;font-size:4.4cqw;text-align:left}
+.scr svg{width:1.9em;height:1.9em;fill:currentColor;flex:none;display:block}
+.scr p,.scr h4{margin:0}
+.ab{display:flex;align-items:center;gap:1.3em;padding:2.4em 1.4em 1.1em;color:#fff;flex:none}
+.ab b{font-size:1.6em;font-weight:700;margin-right:auto;white-space:nowrap}
+.lbl{font-size:.95em;letter-spacing:.06em;color:#4f6470;padding:1em 1.6em .4em}
+.row{display:flex;align-items:center;gap:.9em;padding:.62em 1.3em;margin:0 .3em;border-bottom:1px solid #e6eaec;font-size:1.3em;white-space:nowrap}
+.row s{color:#8a959b}
+.ring{width:1.25em;height:1.25em;border:.14em solid #00838a;border-radius:50%;flex:none;position:relative}
+.done .ring{background:#00838a}
+.done .ring::after{content:"";position:absolute;left:.32em;top:.13em;width:.28em;height:.55em;border:solid #fff;border-width:0 .12em .12em 0;transform:rotate(45deg)}
+.x{margin-left:auto;color:#aab4b9;font-size:1.1em}
+.grow{flex:1}
+.inp{display:flex;gap:.7em;padding:.7em 1em;align-items:center;flex:none}
+.inp span{flex:1;border:.12em solid #d3dbe0;border-radius:2em;padding:.75em 1.1em;color:#66737b;font-size:1.05em;white-space:nowrap;overflow:hidden}
+.inp svg{width:3.2em;height:3.2em;padding:.7em;border-radius:1em;background:#00838a;color:#fff}
+.nb{display:flex;justify-content:space-around;border-top:1px solid #e6eaec;padding:.6em .3em 1.6em;background:#fff;flex:none}
+.nb div{display:flex;flex-direction:column;align-items:center;gap:.25em;font-size:.95em;color:#3f4b52;font-weight:500}
+.nb div svg{width:3.6em;height:1.9em;padding:.2em 1em;border-radius:1em}
+.nb .on{color:#12181c;font-weight:700}.ls-nb .on svg{background:#cdeced}
+.mn{background:#fafafa}
+.fcs{display:flex;gap:.6em;padding:1.1em 1em .9em}
+.fc{flex:1;border:.12em solid #80868b;border-radius:.9em;padding:.55em .3em;display:flex;flex-direction:column;align-items:center;gap:.2em;font-weight:700;font-size:1.05em;position:relative;background:#f3f3f3}
+.fc small{position:absolute;top:.3em;right:.6em;font-weight:400;font-size:.8em;color:#666}
+.fc.on{background:#1565c0;color:#fff;border-color:#1565c0}.fc.on small{color:#d6e4f7}
+.nt{margin:0 1em .75em;padding:.9em 1.1em;border-radius:.9em;background:#fff;box-shadow:0 .1em .45em rgba(0,0,0,.14)}
+.nt b{display:flex;justify-content:space-between;align-items:center;font-size:1.35em;font-weight:500;white-space:nowrap}
+.nt b svg{width:1.1em;height:1.1em;color:#444}
+.nt small{display:block;text-align:right;color:#5f6368;font-size:.95em;margin:.25em 0}
+.nt p{color:#5f6368;font-size:1.05em}
+.fab{position:absolute;right:1.4em;bottom:1.8em;width:4.2em;height:4.2em;border-radius:1.1em;display:grid;place-items:center;box-shadow:0 .3em .8em rgba(0,0,0,.25)}
+.tf{background:#f7f2fa}
+.tf .ab{background:#f3edf7}
+.board{flex:1;display:flex;gap:.8em;padding:.9em .8em 0;overflow:hidden}
+.kc{flex:none;width:58%;background:#efe9f4;border-radius:.8em .8em 0 0;display:flex;flex-direction:column;gap:.55em;overflow:hidden}
+.kc h4{color:#fff;font-size:1.2em;font-weight:700;padding:.55em .8em;display:flex;align-items:center;gap:.4em;white-space:nowrap}
+.kc h4 em{font-style:normal;font-size:.8em;background:rgba(255,255,255,.35);border-radius:1em;padding:0 .45em}
+.kd{margin:0 .5em;padding:.65em .8em;border-radius:.6em;background:#f9f6fb;box-shadow:0 .08em .3em rgba(0,0,0,.12)}
+.kd b{display:block;font-weight:400;font-size:1.15em;line-height:1.2}
+.kd p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .8em;color:#5f5b66;font-size:.9em;margin:.25em 0 .35em}
+.kd u{text-decoration:none;font-size:.9em;border:.1em solid #8a8590;border-radius:.3em;padding:.05em .45em;display:inline-block}
+.kd u.run{background:#ffa000;border-color:#ffa000;color:#fff}
+.tf-nb{background:#f3edf7;border-top:0}
+.tf-nb div{color:#1d1b20}.tf-nb .on svg{background:#e8def8}
+
+/* app bands */
+.app .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.app.teal{background:var(--teal);color:#fff}
+.app.blue{background:var(--blue);color:#fff}
+.app.tf{background:var(--tfbg)}
+.head{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.head img{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);background:#fff}
+.head small{display:block;font-size:15px;font-weight:600;opacity:.8;margin-bottom:6px}
+.app p.d{font-size:17px;max-width:36em;opacity:.95}
+.feat{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.feat li{display:flex;gap:12px;align-items:baseline;font-weight:600}
+.feat li::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.55;flex:none;transform:translateY(-1px)}
+.get{background:light-dark(rgba(255,255,255,.14),rgba(255,255,255,.08));border-radius:24px;padding:clamp(18px,2.5vw,28px);display:grid;gap:14px}
+.app.tf .get{background:var(--bg);border:1px solid var(--line)}
+.get h3{font-size:18px;font-weight:700;letter-spacing:0}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.st{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 16px;border-radius:14px;background:#0d0f11;color:#fff;text-decoration:none;border:2px solid transparent;position:relative}
+.st svg{width:26px;height:26px;flex:none}
+.st span{display:flex;flex-direction:column;line-height:1.15;font-size:12px;opacity:.9}
+.st span b{font-size:17px;opacity:1}
+.st:hover{background:#262a2e}
+.st:focus-visible,.chip:focus-visible,nav a:focus-visible,.tab:focus-visible{outline:3px solid #ffb300;outline-offset:3px}
+.st.mine{border-color:#ffb300}
+.st.mine::after{content:"Tu móvil";position:absolute;top:-10px;right:10px;background:#ffb300;color:#1b1400;font-size:12px;font-weight:700;padding:1px 8px;border-radius:20px}
+.qr{display:flex;gap:16px;align-items:center}
+.qr .box{background:#fff;padding:8px;border-radius:12px;width:112px;height:112px;flex:none}
+.qr .box img,.qr .box canvas{width:96px!important;height:96px!important}
+.qr p{font-size:14px;opacity:.9}
+.tabs{display:flex;gap:6px;margin-top:8px}
+.tab{font:inherit;font-size:13px;font-weight:700;border:1px solid currentColor;background:none;color:inherit;border-radius:20px;padding:6px 12px;cursor:pointer;opacity:.7;min-height:36px}
+.tab[aria-pressed=true]{opacity:1;background:currentColor}
+.tab[aria-pressed=true] em{color:var(--qrbg,#fff)}
+.tab em{font-style:normal}
+.app.teal{--qrbg:var(--teal)}.app.blue{--qrbg:var(--blue)}.app.tf{--qrbg:var(--tfbg)}
+
+/* footer */
+footer{background:light-dark(#12171b,#080a0c);color:#d9dfe3}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .row{display:flex;gap:10px;flex-wrap:wrap}
+footer .row img{width:40px;height:40px;border-radius:10px}
+footer p{font-size:14px;opacity:.75}
+
+@media(max-width:860px){
+ .hero .wrap,.app .wrap{grid-template-columns:minmax(0,1fr)}
+ .phones{order:-1}
+ .ph{width:clamp(120px,30vw,190px)}
+}
+@media(max-width:480px){
+ .btns{grid-template-columns:minmax(0,1fr)}
+ .ph{width:42vw;padding:5px;border-radius:22px}.scr{border-radius:18px}
+ nav .links a{padding:10px 8px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a class="logo" href="#inicio" aria-label="Inicio"><i><b style="background:#00838a"></b><b style="background:#0b5fc0"></b><b></b><b></b></i></a>
+ <div class="links"><a href="#lista-super">Lista Super</a><a href="#mis-notas">Mis Notas</a></div>
+</div></nav>
+
+<header class="hero band" id="inicio"><div class="wrap">
+ <div>
+  <h1>Organiza la compra y tus ideas</h1>
+  <p class="lead">Dos herramientas sencillas, pensadas para usarlas a diario. Disponibles gratis para Android y iPhone.</p>
+  <div class="chips" id="chips"></div>
+  <p class="you" id="you"></p>
+ </div>
+ <div>
+  <div class="phones">
+   <div class="ph"><div class="scr ls" role="img" aria-label="Pantalla de Lista Super: lista de la compra">
+    <div class="ab" style="background:#00838a"><i data-i="cart"></i><b>Mi carrito</b><i data-i="del"></i><i data-i="save"></i><i data-i="gear"></i></div>
+    <div class="lbl">COMPRAR</div>
+    <div class="row"><i class="ring"></i>Atún<span class="x">×</span></div>
+    <div class="row"><i class="ring"></i>Ensalada<span class="x">×</span></div>
+    <div class="row"><i class="ring"></i>Leche entera<span class="x">×</span></div>
+    <div class="row"><i class="ring"></i>Lentejas<span class="x">×</span></div>
+    <div class="row"><i class="ring"></i>Pan integral<span class="x">×</span></div>
+    <div class="row"><i class="ring"></i>Peras<span class="x">×</span></div>
+    <div class="lbl">EN EL CARRO</div>
+    <div class="row done"><i class="ring"></i><s>Melocotones</s><span class="x">×</span></div>
+    <div class="row done"><i class="ring"></i><s>Vino blanco cocina</s><span class="x">×</span></div>
+    <div class="grow"></div>
+    <div class="inp"><span>Escribe o di el producto</span><i data-i="mic"></i></div>
+    <div class="nb ls-nb"><div class="on"><i data-i="cart"></i>Lista</div><div><i data-i="mark"></i>Guardadas</div><div><i data-i="phone"></i>Mis notas</div></div>
+   </div></div>
+   <div class="ph"><div class="scr mn" role="img" aria-label="Pantalla de Mis Notas: notas organizadas por carpetas">
+    <div class="ab" style="background:#1565c0"><i data-i="menu"></i><b></b><i data-i="search"></i><i data-i="copy"></i></div>
+    <div class="fcs">
+     <div class="fc on"><small>6</small><i data-i="bolt" style="color:#ffd600"></i>Pendientes</div>
+     <div class="fc"><small>4</small><i data-i="bulb" style="color:#fbc02d"></i>Ideas</div>
+     <div class="fc"><small>5</small><i data-i="folder" style="color:#f9a825"></i>Varios</div>
+    </div>
+    <div class="nt"><b>Resumen proyecto UX<i data-i="pin"></i></b><small>Hace un momento</small><p>Crear wireframes para la fase de prueba de usuarios.</p></div>
+    <div class="nt" style="background:#eef3c4"><b>Informe mensual<i data-i="pin"></i></b><small>Hace 2 min</small><p>Enviar el informe mensual antes del viernes.</p></div>
+    <div class="nt"><b>Regalo cumpleaños<i data-i="pin"></i></b><small>24/06/2026</small><p>Comprar regalo de cumpleaños para mamá.</p></div>
+    <div class="nt" style="background:#b2ebf2"><b>Llamar concesionario</b><small>Hace 8 min</small><p>Revisión anual del coche.</p></div>
+    <div class="nt"><b>Datos banco</b><small>Hace 8 min</small><p>Pasar por el banco a actualizar los datos.</p></div>
+    <div class="fab" style="background:#1565c0;color:#fff"><i data-i="plus"></i></div>
+   </div></div>
+  </div>
+ </div>
+</div></header>
+
+<main id="apps"></main>
+
+<footer class="band"><div class="wrap">
+ <div class="row" id="frow"></div>
+ <p>Lista Super y Mis Notas · Gratis en Google Play y App Store</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const apps=[
+ {id:'lista-super',cls:'teal',name:'Lista Super',kind:'Lista de la compra',icon:'listasuper.png',
+  d:'La forma más sencilla de hacer la compra: escribe o di el producto, márcalo cuando esté en el carro y vacía la lista al terminar.',
+  f:['Lista dividida en «Comprar» y «En el carro»','Dictado por voz: pulsa el micrófono y dilo','Guarda tus listas de compras frecuentes','Compártela con tu familia en tiempo real con una clave, sin registro','Funciona sin conexión y se sincroniza después'],
+  play:'https://play.google.com/store/apps/details?id=com.gsd.listasuper',ios:'https://apps.apple.com/es/app/id6839390943'},
+ {id:'mis-notas',cls:'blue',name:'Mis Notas',kind:'Notas por voz',icon:'misnotas.png',
+  d:'Captura y organiza todo lo que importa: ideas, tareas, listas y notas de voz. Simple, rápida y completamente gratuita.',
+  f:['Dicta tus notas o graba audio','Adjunta fotos y crea listas con casillas','Carpetas, favoritas y búsqueda','Comparte por WhatsApp o Gmail, o exporta en PDF','Sin cuentas ni publicidad: tus notas no salen del móvil'],
+  play:'https://play.google.com/store/apps/details?id=com.gsd.voicenotepro',ios:'https://apps.apple.com/es/app/id6839668258'}
+];
+const ua=navigator.userAgent;
+const os=/android/i.test(ua)?'android':(/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))?'ios':'pc';
+const gp='<svg viewBox="0 0 24 24"><path fill="#34a853" d="M4 2.5 14 12 4 21.5c-.4-.2-.6-.6-.6-1.1V3.6c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m17.3 8.8-3.3 3.2 3.3 3.2 3.3-1.9c.9-.5.9-1.8 0-2.3z"/><path fill="#4285f4" d="M4 21.5 14 12l3.3 3.2L5.6 21.8c-.6.3-1.2.2-1.6-.3z"/><path fill="#ea4335" d="M4 2.5c.4-.5 1-.6 1.6-.3l11.7 6.6L14 12z"/></svg>';
+const ap='<svg viewBox="0 0 24 24"><path fill="#fff" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>';
+const store=(a,k)=>`<a class="st${os===k?' mine':''}" href="${k==='android'?a.play:a.ios}" target="_blank" rel="noopener">${k==='android'?gp:ap}<span>${k==='android'?'Disponible en':'Descárgala en'}<b>${k==='android'?'Google Play':'App Store'}</b></span></a>`;
+const ordered=a=>os==='ios'?store(a,'ios')+store(a,'android'):store(a,'android')+store(a,'ios');
+
+document.getElementById('apps').innerHTML=apps.map(a=>`
+<section class="app band ${a.cls}" id="${a.id}"><div class="wrap">
+ <div>
+  <div class="head"><img src="${a.icon}" alt="Icono de ${a.name}" width="84" height="84"><div><small>${a.kind}</small><h2>${a.name}</h2></div></div>
+  <p class="d">${a.d}</p>
+  <ul class="feat">${a.f.map(x=>`<li>${x}</li>`).join('')}</ul>
+ </div>
+ <div class="get">
+  <h3>Descárgala gratis</h3>
+  <div class="btns">${ordered(a)}</div>
+  <div class="qr"><div class="box" id="qr-${a.id}"></div><div><p>¿Estás en el ordenador? Escanea el código con la cámara del móvil.</p>
+   <div class="tabs" role="group" aria-label="Tienda del código QR">
+    <button class="tab" id="t-${a.id}-android" data-a="${a.id}" data-k="android" aria-pressed="${os!=='ios'}"><em>Android</em></button>
+    <button class="tab" id="t-${a.id}-ios" data-a="${a.id}" data-k="ios" aria-pressed="${os==='ios'}"><em>iPhone</em></button>
+   </div></div></div>
+ </div>
+</div></section>`).join('');
+
+document.getElementById('chips').innerHTML=apps.map(a=>`<a class="chip" href="#${a.id}"><img src="${a.icon}" alt="">${a.name}</a>`).join('');
+document.getElementById('frow').innerHTML=apps.map(a=>`<a href="#${a.id}" aria-label="${a.name}"><img src="${a.icon}" alt=""></a>`).join('');
+document.getElementById('you').innerHTML=os==='pc'?'Desde el ordenador, usa los <b>códigos QR</b> para abrir cada app en tu móvil.':`Hemos detectado un <b>${os==='ios'?'iPhone':'móvil Android'}</b>: su tienda aparece marcada en cada app.`;
+
+
+const P={cart:'M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.59-1.35 2.45A2 2 0 0 0 7 17h12v-2H7.42a.25.25 0 0 1-.22-.37l.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1zm16 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+del:'M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z',
+save:'M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10v4z',
+gear:'M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.47.47 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.47.47 0 0 0-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z',
+mic:'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z',
+mark:'M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2zm0 15-5-2.18L7 18V5h10v13z',
+phone:'M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 18H7V5h10v14z',
+menu:'M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z',
+search:'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z',
+copy:'M4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6zm16-4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 14H8V4h12v12z',
+bolt:'M7 2v11h3v9l7-12h-4l4-8z',
+bulb:'M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z',
+folder:'M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z',
+pin:'M16 9V4h1V2H7v2h1v5a3 3 0 0 1-3 3v2h5.97v7l1 1 1-1v-7H19v-2a3 3 0 0 1-3-3z',
+plus:'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
+filter:'M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z',
+okc:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z',
+board:'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM9 15H7V7h2v8zm4-3h-2V7h2v5zm4 4h-2V7h2v9z',
+chart:'M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z'};
+for(const i of document.querySelectorAll('i[data-i]'))i.outerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"${i.getAttribute('style')?` style="${i.getAttribute('style')}"`:''}><path d="${P[i.dataset.i]}"/></svg>`;
+const drawQR=(id,k)=>{
+ const a=apps.find(x=>x.id===id),el=document.getElementById('qr-'+id);
+ el.innerHTML='';
+ if(window.QRCode)new QRCode(el,{text:k==='ios'?a.ios:a.play,width:192,height:192,colorDark:'#12171b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+ for(const b of document.querySelectorAll(`.tab[data-a="${id}"]`))b.setAttribute('aria-pressed',b.dataset.k===k);
+};
+apps.forEach(a=>drawQR(a.id,os==='ios'?'ios':'android'));
+document.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)drawQR(b.dataset.a,b.dataset.k)});
+}
+</script>
+</body>
+</html>
