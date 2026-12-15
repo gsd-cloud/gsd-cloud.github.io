@@ -58,6 +58,7 @@ nav .links a:hover{background:var(--line)}
 .scr{height:100%;border-radius:24px;overflow:hidden;background:#fff;color:#1d2327;display:flex;flex-direction:column;position:relative;font:400 8.5px/1.25 Roboto,system-ui,sans-serif;font-size:4.4cqw;text-align:left}
 .scr svg{width:1.9em;height:1.9em;fill:currentColor;flex:none;display:block}
 .scr p,.scr h4{margin:0}
+.scr img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;-webkit-user-drag:none}
 .ab{display:flex;align-items:center;gap:1.3em;padding:2.4em 1.4em 1.1em;color:#fff;flex:none}
 .ab b{font-size:1.6em;font-weight:700;margin-right:auto;white-space:nowrap}
 .lbl{font-size:.95em;letter-spacing:.06em;color:#4f6470;padding:1em 1.6em .4em}
@@ -177,54 +178,9 @@ footer p{font-size:14px;opacity:.75}
  </div>
  <div>
   <div class="phones">
-   <div class="ph"><div class="scr ls" role="img" aria-label="Pantalla de Lista Super: lista de la compra">
-    <div class="ab" style="background:#00838a"><i data-i="cart"></i><b>Mi carrito</b><i data-i="del"></i><i data-i="save"></i><i data-i="gear"></i></div>
-    <div class="lbl">COMPRAR</div>
-    <div class="row"><i class="ring"></i>Atún<span class="x">×</span></div>
-    <div class="row"><i class="ring"></i>Ensalada<span class="x">×</span></div>
-    <div class="row"><i class="ring"></i>Leche entera<span class="x">×</span></div>
-    <div class="row"><i class="ring"></i>Lentejas<span class="x">×</span></div>
-    <div class="row"><i class="ring"></i>Pan integral<span class="x">×</span></div>
-    <div class="row"><i class="ring"></i>Peras<span class="x">×</span></div>
-    <div class="lbl">EN EL CARRO</div>
-    <div class="row done"><i class="ring"></i><s>Melocotones</s><span class="x">×</span></div>
-    <div class="row done"><i class="ring"></i><s>Vino blanco cocina</s><span class="x">×</span></div>
-    <div class="grow"></div>
-    <div class="inp"><span>Escribe o di el producto</span><i data-i="mic"></i></div>
-    <div class="nb ls-nb"><div class="on"><i data-i="cart"></i>Lista</div><div><i data-i="mark"></i>Guardadas</div><div><i data-i="phone"></i>Mis notas</div></div>
-   </div></div>
-   <div class="ph"><div class="scr mn" role="img" aria-label="Pantalla de Mis Notas: notas organizadas por carpetas">
-    <div class="ab" style="background:#1565c0"><i data-i="menu"></i><b></b><i data-i="search"></i><i data-i="copy"></i></div>
-    <div class="fcs">
-     <div class="fc on"><small>6</small><i data-i="bolt" style="color:#ffd600"></i>Pendientes</div>
-     <div class="fc"><small>4</small><i data-i="bulb" style="color:#fbc02d"></i>Ideas</div>
-     <div class="fc"><small>5</small><i data-i="folder" style="color:#f9a825"></i>Varios</div>
-    </div>
-    <div class="nt"><b>Resumen proyecto UX<i data-i="pin"></i></b><small>Hace un momento</small><p>Crear wireframes para la fase de prueba de usuarios.</p></div>
-    <div class="nt" style="background:#eef3c4"><b>Informe mensual<i data-i="pin"></i></b><small>Hace 2 min</small><p>Enviar el informe mensual antes del viernes.</p></div>
-    <div class="nt"><b>Regalo cumpleaños<i data-i="pin"></i></b><small>24/06/2026</small><p>Comprar regalo de cumpleaños para mamá.</p></div>
-    <div class="nt" style="background:#b2ebf2"><b>Llamar concesionario</b><small>Hace 8 min</small><p>Revisión anual del coche.</p></div>
-    <div class="nt"><b>Datos banco</b><small>Hace 8 min</small><p>Pasar por el banco a actualizar los datos.</p></div>
-    <div class="fab" style="background:#1565c0;color:#fff"><i data-i="plus"></i></div>
-   </div></div>
-   <div class="ph"><div class="scr tf" role="img" aria-label="Pantalla de TaskFlow: tablero Kanban">
-    <div class="ab" style="color:#1d1b20"><b style="font-weight:400">Tablero</b><i data-i="filter"></i></div>
-    <div class="board">
-     <div class="kc"><h4 style="background:#42a5f5">Pendiente <em>8</em></h4>
-      <div class="kd"><b>Revisar contrato con el proveedor</b><p><span style="color:#c62828">Trabajo · 30 sept</span><span>Urgente</span></p><u>Pendiente</u></div>
-      <div class="kd"><b>Pagar la factura de la luz</b><p><span>Casa · 3 oct</span><span>Alta</span></p><u>Pendiente</u></div>
-      <div class="kd"><b>Organizar mudanza de la oficina</b><p><span>Trabajo · 15 oct</span><span>Alta</span></p><u>Pendiente</u></div>
-      <div class="kd"><b>Llamar al dentista</b><p><span>Salud · 2 oct</span><span>Media</span></p><u>Pendiente</u></div>
-      <div class="kd" style="background:#dcedc8"><b>Comprar el regalo de cumpleaños de Ana</b><p><span>Personal · 5 oct</span><span>Baja</span></p><u>Pendiente</u></div>
-     </div>
-     <div class="kc"><h4 style="background:#ffa000">En curso <em>2</em></h4>
-      <div class="kd"><b>Preparar la presentación para el cliente</b><p><span>Trabajo · 1 oct</span><span>Urgente</span></p><u class="run">En curso</u></div>
-      <div class="kd" style="background:#ffecb3"><b>Analizar informe trimestral de ventas</b><p><span>Trabajo · 1 oct</span><span>Alta</span></p><u class="run">En curso</u></div>
-     </div>
-    </div>
-    <div class="fab" style="background:#e8def8;color:#21005d;bottom:6.2em"><i data-i="plus"></i></div>
-    <div class="nb tf-nb"><div><i data-i="okc"></i>Tareas</div><div class="on"><i data-i="board"></i>Tablero</div><div><i data-i="chart"></i>Estadísticas</div><div><i data-i="gear"></i>Ajustes</div></div>
-   </div></div>
+   <div class="ph"><div class="scr ls"><img src="scr-listasuper.png" alt="Pantalla de Lista Super: lista de la compra" width="618" height="1350" decoding="async"></div></div>
+   <div class="ph"><div class="scr mn"><img src="scr-misnotas.png" alt="Pantalla de Mis Notas: notas organizadas por carpetas" width="618" height="1350" decoding="async"></div></div>
+   <div class="ph"><div class="scr tf"><img src="scr-taskflow.png" alt="Pantalla de TaskFlow: tablero Kanban" width="618" height="1350" decoding="async"></div></div>
   </div>
  </div>
 </div></header>
